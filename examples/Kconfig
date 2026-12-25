@@ -1,0 +1,12 @@
+mainmenu "Trace fixture"
+config MODULES
+    bool "Loadable modules"
+    option modules
+    default y
+
+config BUS
+    tristate "Host controller"
+
+config SCOPE
+    tristate "Scope capture"
+    depends on BUS

@@ -1,0 +1,9 @@
+choice
+    prompt "Input"
+config ONE
+    bool "One"
+config TWO
+    bool "Two"
+endchoice
+config TAG
+    string "Build label"

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kconfig Trace · 片段与最终配置的差异</title><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,"></head>
+<body><header><i>K</i><strong>Kconfig Trace</strong><span>片段与最终配置的差异</span><div class="spacer"></div><label class="button">读取 CLI 报告<input id="report" type="file" accept=".json" hidden></label><button class="primary" id="save">保存报告 ↓</button></header>
+<main><div class="stack"><div class="kicker">01 / Configuration audit</div><h1>这次的 m，究竟是怎么来的？</h1><div class="row"><button id="limit">依赖限制</button><button id="override">片段覆盖</button><button id="unknown">只有最终文件</button><small>前两例由 Kconfiglib 重算</small></div><p role="alert" id="error"></p></div>
+<div class="grid"><aside class="box stack"><h2>分析自己的配置</h2><label>完整符号名<input id="sym" value="CONFIG_SCOPE"></label>
+<label class="button">＋ 追加 defconfig / 片段<input id="files" type="file" multiple hidden></label><div class="stack" id="order"></div><label class="button">选择最终 .config<input type="file" id="final" hidden></label><small id="finalName"></small>
+<div class="row"><button class="primary" id="run">追踪片段</button><button id="clear">清空输入</button></div><small>按列表从上到下合并。浏览器只跟踪显式写入。要评估依赖或撤掉一行后的实际结果，请导入命令行重算的 JSON。</small>
+</aside><div class="stack"><div class="box stack"><div class="row"><h2 id="title"></h2><span class="spacer"></span><code id="engine"></code></div>
+<div id="stats"></div><div id="reason"></div></div>
+<div class="box stack"><h2>逐次写入</h2><div id="trail"></div><div id="without"></div><small>点击写入记录，查看只省略这一次赋值的重算值。缺少输入时，不推断最终原因。</small></div></div></div>
+<details class="box"><summary>Linux / macOS / Windows · 从命令行生成报告</summary><p>在仓库中运行示例。只有信任源码树时才启用 Kconfig 求值。</p><pre>python3 kconfig_trace.py SCOPE examples/base.config examples/override.config --tree examples/Kconfig --kconfiglib --final examples/final.config --output trace.json</pre></details></main><footer>显式片段、实际结果与本次重算分栏显示。匿名化前请检查报告中保留的文件名、符号及配置值。</footer>
+<script src="src/demos.js"></script>
+<script src="src/app.js"></script>
+</body></html>

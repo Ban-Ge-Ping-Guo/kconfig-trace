@@ -1,5 +1,7 @@
 # Kconfig Trace · 从请求追到最终配置
 
+下载并解压完整仓库后，用浏览器在本地打开[新版工作区](studio/index.html)。调高示例里的 BUS 上限，对照模型与原构建记录。真实 Kconfig 重算请使用 Python 命令行。也可打开[原版界面](index.html)或在本地查看[架构图](studio/architecture.html)。
+
 [English](README.md)　当 defconfig、板级片段和最终 .config 对同一配置项给出不同结果时，先保留每次显式写入的文件名、行号和顺序，再利用同一份 Kconfig 做反事实重算。可用于驱动集成、配置评审和构建日志附件。
 
 ![kconfig-trace in the browser](docs/preview.jpg)

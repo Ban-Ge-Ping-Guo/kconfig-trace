@@ -1,0 +1,34 @@
+:root{--bg:#0a1018;--panel:#101a25;--border:#273440;--fg:#e6ecef;--accent:#77dcf5;--hot:#fe9554;--muted:#adbcc7}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(385px,31vw,510px);gap:2.5vw;padding:26px 0;height:calc(100vh - 145px);min-height:560px}
+section,aside{min-width:0;min-height:0;display:flex;flex-direction:column;gap:16px}
+aside{border-left:1px solid var(--border);padding-left:2vw;overflow:auto}
+#name{font:clamp(25px,2.5vw,43px)/1.4 var(--mono);overflow-wrap:anywhere}
+#stream{min-height:0;flex:1;overflow:auto}
+#stream svg{display:block;width:100%;height:100%;min-width:610px;font-family:Georgia,"Microsoft YaHei UI",serif}
+.spark{animation:hum 5s infinite alternate ease-in-out;opacity:.51;transform-origin:center;transform-box:fill-box}
+@keyframes hum{0%{transform:translate(-1px,-2px);opacity:.22}100%{transform:translate(3px,3px);opacity:.86}}
+.flow{animation:travel 5s linear infinite}@keyframes travel{100%{stroke-dashoffset:-224}}
+#stream g[data-do]:hover circle{stroke-width:2.5px}
+#explain{font-size:17px;color:var(--fg);overflow-wrap:anywhere}
+#controls{padding-top:15px;border-top:1px solid var(--border)}#controls small{display:block;margin-top:12px}#controls button{font:20px Georgia;width:45px;padding:7px}
+#controls .on{background:var(--accent);color:var(--bg)}
+#symbol{width:170px;font-family:var(--mono)}
+article{padding:14px 0;border-bottom:1px solid var(--border);cursor:grab}
+article:first-child{padding-top:0}
+article .bar b{font:16px var(--mono);overflow-wrap:anywhere}
+article .bar button{padding:4px 7px;font-size:13px}
+.writes{margin-top:10px}.writes button,#files>button{display:block;width:100%;text-align:left;border:0;padding:8px 10px;font:15px var(--mono);color:var(--muted);overflow-wrap:anywhere}
+.writes .bus button{color:var(--hot)}.writes .hit{border-left:2px solid var(--accent);border-radius:0;color:var(--accent);background:#102633}
+#files>.row{margin-top:16px}
+#inspect{border-top:1px solid var(--border);padding-top:15px;margin-top:auto;overflow-wrap:anywhere}#inspect p{margin:8px 0}#inspect em{font:27px Georgia}#inspect button{margin-top:12px;width:100%;padding:10px}
+footer{border-top:1px solid var(--border);padding:14px 0}
+@media(max-width:1080px){main{display:block;height:auto}#stream{flex:none;height:340px}aside{padding:22px 0;border:0}}
+@media(max-height:720px){main{padding:12px 0}aside,section{gap:10px}#controls{padding-top:9px}article{padding:8px 0}.writes{margin-top:4px}}
+#magnify{display:none}
+@media(max-width:720px){
+ #magnify{display:inline-block;align-self:center}
+ #plot.expanded{touch-action:pan-x pan-y}
+ #plot.expanded [data-edge]{touch-action:none}
+ section #tree:not(.expanded),section #board:not(.expanded),section #plot:not(.expanded),section #diagram:not(.expanded),section #stream:not(.expanded){height:clamp(200px,66vw,404px)}
+ section #tree:not(.expanded) svg,section #board:not(.expanded) svg,section #plot:not(.expanded) svg,section #diagram:not(.expanded) svg,section #stream:not(.expanded) svg{min-width:0;min-height:0}
+}

@@ -1,5 +1,7 @@
 # Kconfig Trace
 
+After downloading and extracting the repository, open the [new workspace](studio/index.html) in your browser. Raise the BUS limit in the example and compare the model with the recorded build. Use the Python CLI for a real Kconfig replay. The [original interface](index.html) and [architecture diagram](studio/architecture.html) also open locally.
+
 [中文说明](README.zh-CN.md) · Follow one symbol from a base configuration through ordered fragments. Compare the requested value, a recorded build result and an independent replay. Try two paths to `CONFIG_SCOPE=m` and see which line can actually change the outcome.
 
 ![kconfig-trace in the browser](docs/preview.jpg)
